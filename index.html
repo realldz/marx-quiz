@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Triết học Mác-Lênin</title>
+    <meta name="description" content="Ứng dụng ôn tập trắc nghiệm Triết học Mác-Lênin - 302 câu hỏi có giải thích">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="hero">
+                <div class="hero-icon">📚</div>
+                <h1>Triết học Mác-Lênin</h1>
+                <p class="subtitle">Ôn tập trắc nghiệm · 302 câu hỏi · 3 chương</p>
+            </div>
+
+            <div class="mode-cards">
+                <button class="mode-card" onclick="startPractice()">
+                    <div class="mode-icon">🧠</div>
+                    <div class="mode-info">
+                        <h2>Luyện tập</h2>
+                        <p>Chọn đáp án → Hiện đúng/sai + giải thích ngay</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </button>
+
+                <button class="mode-card" onclick="showExamSetup()">
+                    <div class="mode-icon">📝</div>
+                    <div class="mode-info">
+                        <h2>Làm đề thi</h2>
+                        <p>40 câu · Chấm điểm thang 10 khi nộp bài</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+
+            <div class="chapter-filter" id="chapter-filter">
+                <h3>Chọn chương ôn tập:</h3>
+                <div class="chapter-chips">
+                    <button class="chip active" data-chapter="all" onclick="toggleChapter(this)">Tất cả (302)</button>
+                    <button class="chip" data-chapter="1" onclick="toggleChapter(this)">Chương 1</button>
+                    <button class="chip" data-chapter="2" onclick="toggleChapter(this)">Chương 2</button>
+                    <button class="chip" data-chapter="3" onclick="toggleChapter(this)">Chương 3</button>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="stat-practiced">0</span>
+                    <span class="stat-label">Đã luyện</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="stat-correct">0</span>
+                    <span class="stat-label">Đúng</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="stat-accuracy">--%</span>
+                    <span class="stat-label">Tỷ lệ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Screen -->
+        <div id="practice-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+                <div class="progress-info">
+                    <span id="practice-progress">1/302</span>
+                </div>
+                <button class="skip-btn" onclick="nextPracticeQuestion()">Bỏ qua →</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="practice-progress-bar"></div>
+            </div>
+
+            <div class="question-card" id="practice-question-card">
+                <div class="question-number" id="practice-q-number">Câu 1</div>
+                <div class="question-text" id="practice-q-text"></div>
+                <div class="options-list" id="practice-options"></div>
+                <div class="explanation hidden" id="practice-explanation">
+                    <div class="explanation-header">
+                        <span class="explanation-icon">💡</span>
+                        <span>Giải thích</span>
+                    </div>
+                    <p id="practice-explanation-text"></p>
+                </div>
+                <button class="next-btn hidden" id="practice-next-btn" onclick="nextPracticeQuestion()">
+                    Câu tiếp theo →
+                </button>
+            </div>
+        </div>
+
+        <!-- Exam Screen -->
+        <div id="exam-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="confirmExitExam()">← Thoát</button>
+                <div class="progress-info">
+                    <span id="exam-progress">1/40</span>
+                    <span class="timer" id="exam-timer">00:00</span>
+                </div>
+                <button class="submit-btn" onclick="submitExam()">Nộp bài</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="exam-progress-bar"></div>
+            </div>
+
+            <div class="question-card" id="exam-question-card">
+                <div class="question-number" id="exam-q-number">Câu 1</div>
+                <div class="question-text" id="exam-q-text"></div>
+                <div class="options-list" id="exam-options"></div>
+            </div>
+
+            <div class="exam-nav">
+                <button class="nav-btn" id="exam-prev-btn" onclick="prevExamQuestion()" disabled>← Trước</button>
+                <div class="question-dots" id="exam-dots"></div>
+                <button class="nav-btn" id="exam-next-btn" onclick="nextExamQuestion()">Tiếp →</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-hero">
+                <div class="score-circle" id="score-circle">
+                    <span class="score-value" id="score-value">0</span>
+                    <span class="score-label">/ 10</span>
+                </div>
+                <h2 id="result-title">Kết quả</h2>
+                <p id="result-subtitle"></p>
+            </div>
+
+            <div class="result-stats">
+                <div class="result-stat correct">
+                    <span class="result-stat-value" id="result-correct">0</span>
+                    <span class="result-stat-label">Đúng</span>
+                </div>
+                <div class="result-stat wrong">
+                    <span class="result-stat-value" id="result-wrong">0</span>
+                    <span class="result-stat-label">Sai</span>
+                </div>
+                <div class="result-stat skipped">
+                    <span class="result-stat-value" id="result-skipped">0</span>
+                    <span class="result-stat-label">Bỏ qua</span>
+                </div>
+                <div class="result-stat time">
+                    <span class="result-stat-value" id="result-time">0:00</span>
+                    <span class="result-stat-label">Thời gian</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="mode-card" onclick="reviewExam()">
+                    <div class="mode-icon">🔍</div>
+                    <div class="mode-info">
+                        <h2>Xem lại đáp án</h2>
+                        <p>Xem chi tiết từng câu đúng/sai</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </button>
+                <button class="mode-card" onclick="showExamSetup()">
+                    <div class="mode-icon">🔄</div>
+                    <div class="mode-info">
+                        <h2>Làm đề mới</h2>
+                        <p>Tạo đề 40 câu ngẫu nhiên khác</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </button>
+                <button class="mode-card" onclick="goHome()">
+                    <div class="mode-icon">🏠</div>
+                    <div class="mode-info">
+                        <h2>Về trang chủ</h2>
+                    </div>
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="showScreen('result-screen')">← Kết quả</button>
+                <div class="progress-info">
+                    <span id="review-progress">Xem lại đáp án</span>
+                </div>
+                <button class="back-btn" onclick="goHome()">Trang chủ</button>
+            </div>
+            <div class="review-list" id="review-list"></div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
