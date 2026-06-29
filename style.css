@@ -769,7 +769,7 @@ body {
     }
 
     .question-dots {
-        max-height: 30px;
-        overflow: hidden;
+        max-height: 80px;
+        overflow-y: auto;
     }
 }

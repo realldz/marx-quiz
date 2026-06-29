@@ -1861,7 +1861,7 @@ const QUESTIONS = [
   {
     "id": 144,
     "chapter": 2,
-    "text": "Giới hạn từ ![][image1] đến ![][image2] được gọi là gì trong quy luật lượng- chất?",
+    "text": "Giới hạn từ 0 độ C đến 100 độ C được gọi là gì trong quy luật lượng- chất?",
     "options": [
       "Độ.",
       "Chất.",
@@ -1874,7 +1874,7 @@ const QUESTIONS = [
   {
     "id": 145,
     "chapter": 2,
-    "text": "Khi nước chuyển từ trạng thái lỏng sang trạng thái khí tại ![][image2] thì được gọi là gì trong quy luật lượng- chất?",
+    "text": "Khi nước chuyển từ trạng thái lỏng sang trạng thái khí tại 100 độ C thì được gọi là gì trong quy luật lượng- chất?",
     "options": [
       "Độ.",
       "Bước nhảy.",
@@ -2830,7 +2830,7 @@ const QUESTIONS = [
       "Khái niệm."
     ],
     "correctIndex": 1,
-    "explanation": "Giai đoạn cảm tính gồm Cảm giác ![][image3] Tri giác ![][image3] Biểu tượng"
+    "explanation": "Giai đoạn cảm tính gồm Cảm giác -> Tri giác -> Biểu tượng"
   },
   {
     "id": 219,
@@ -2843,7 +2843,7 @@ const QUESTIONS = [
       "Biểu tượng."
     ],
     "correctIndex": 1,
-    "explanation": "Giai đoạn lý tính gồm Khái niệm ![][image3] Phán đoán ![][image3] Suy lý"
+    "explanation": "Giai đoạn lý tính gồm Khái niệm -> Phán đoán -> Suy lý"
   },
   {
     "id": 220,

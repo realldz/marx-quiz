@@ -11,7 +11,8 @@ let examTimer = null;
 let examStartTime = null;
 let examElapsed = 0;
 
-let stats = JSON.parse(localStorage.getItem('quiz-stats') || '{"practiced":0,"correct":0}');
+let stats = JSON.parse(localStorage.getItem('quiz-stats') || '{"practiced":0,"correct":0,"wrongQuestions":[]}');
+if (!stats.wrongQuestions) stats.wrongQuestions = [];
 
 // ============ Init ============
 document.addEventListener('DOMContentLoaded', () => {
@@ -39,6 +40,14 @@ function updateStats() {
     document.getElementById('stat-accuracy').textContent = stats.practiced > 0
         ? Math.round(stats.correct / stats.practiced * 100) + '%'
         : '--%';
+
+    const wrongCount = stats.wrongQuestions.length;
+    const btnWrong = document.getElementById('btn-wrong-practice');
+    if (btnWrong) {
+        btnWrong.style.display = wrongCount > 0 ? 'flex' : 'none';
+        const countSpan = document.getElementById('wrong-count');
+        if (countSpan) countSpan.textContent = wrongCount;
+    }
 }
 
 function saveStats() {
@@ -90,6 +99,15 @@ function startPractice() {
     renderPracticeQuestion();
 }
 
+function startWrongPractice() {
+    if (stats.wrongQuestions.length === 0) return;
+    practiceQuestions = shuffle(QUESTIONS.filter(q => stats.wrongQuestions.includes(q.id)));
+    practiceIndex = 0;
+    practiceAnswered = false;
+    showScreen('practice-screen');
+    renderPracticeQuestion();
+}
+
 function renderPracticeQuestion() {
     if (practiceIndex >= practiceQuestions.length) {
         practiceIndex = 0;
@@ -126,7 +144,14 @@ function selectPracticeAnswer(index) {
 
     // Update stats
     stats.practiced++;
-    if (isCorrect) stats.correct++;
+    if (isCorrect) {
+        stats.correct++;
+        stats.wrongQuestions = stats.wrongQuestions.filter(id => id !== q.id);
+    } else {
+        if (!stats.wrongQuestions.includes(q.id)) {
+            stats.wrongQuestions.push(q.id);
+        }
+    }
     saveStats();
 
     // Mark all options
@@ -279,10 +304,20 @@ function submitExam() {
     let skipped = 0;
 
     examQuestions.forEach((q, i) => {
-        if (examAnswers[i] === -1) skipped++;
-        else if (examAnswers[i] === q.correctIndex) correct++;
-        else wrong++;
+        if (examAnswers[i] === -1) {
+            skipped++;
+        } else if (examAnswers[i] === q.correctIndex) {
+            correct++;
+            stats.wrongQuestions = stats.wrongQuestions.filter(id => id !== q.id);
+        } else {
+            wrong++;
+            if (!stats.wrongQuestions.includes(q.id)) {
+                stats.wrongQuestions.push(q.id);
+            }
+        }
     });
+
+    saveStats();
 
     const total = examQuestions.length;
     const score = Math.round(correct / total * 10 * 10) / 10; // Round to 1 decimal

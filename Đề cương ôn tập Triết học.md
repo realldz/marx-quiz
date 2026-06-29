@@ -718,12 +718,12 @@
 * b. Độ là phạm trù chỉ sự biến đổi về chất của sự vật hiện tượng.  
 * **c. Độ là phạm trù chỉ giới hạn biến đổi của lượng mà chưa làm thay đổi về chất của sự vật hiện tượng.** *(Giải thích: Định nghĩa chuẩn về Độ).*  
 * d. Độ là phạm trù chỉ sự biến đổi về lượng, tới điểm nút của sự vật hiện tượng.  
-144. Giới hạn từ ![][image1] đến ![][image2] được gọi là gì trong quy luật lượng- chất?  
+144. Giới hạn từ 0 độ C đến 100 độ C được gọi là gì trong quy luật lượng- chất?  
 * **a. Độ.** *(Giải thích: Khoảng giới hạn nước vẫn giữ nguyên chất là thể lỏng).*  
 * b. Chất.  
 * c. Lượng.  
 * d. Bước nhảy.  
-145. Khi nước chuyển từ trạng thái lỏng sang trạng thái khí tại ![][image2] thì được gọi là gì trong quy luật lượng- chất?  
+145. Khi nước chuyển từ trạng thái lỏng sang trạng thái khí tại 100 độ C thì được gọi là gì trong quy luật lượng- chất?  
 * a. Độ.  
 * **b. Bước nhảy.** *(Giải thích: Sự thay đổi về chất tại điểm nút).*  
 * c. Chuyển hoá về lượng.  
@@ -1089,12 +1089,12 @@
 * d. Cả a,b,c đều sai  
 218. Theo chủ nghĩa duy vật biện chứng, hình thức cao nhất của nhận thức cảm tính là?  
 * a. Tri giác.  
-* **b. Biểu tượng.** *(Giải thích: Giai đoạn cảm tính gồm Cảm giác ![][image3] Tri giác ![][image3] Biểu tượng).*  
+* **b. Biểu tượng.** *(Giải thích: Giai đoạn cảm tính gồm Cảm giác -> Tri giác -> Biểu tượng).*  
 * c. Cảm giác.  
 * d. Khái niệm.  
 219. Theo chủ nghĩa duy vật biện chứng, hình thức cao nhất của nhận thức lý tính là?  
 * a. Phán đoán.  
-* **b. Suy lý.** *(Giải thích: Giai đoạn lý tính gồm Khái niệm ![][image3] Phán đoán ![][image3] Suy lý).*  
+* **b. Suy lý.** *(Giải thích: Giai đoạn lý tính gồm Khái niệm -> Phán đoán -> Suy lý).*  
 * c. Khái niệm.  
 * d. Biểu tượng.  
 220. Theo chủ nghĩa duy vật biện chứng, cơ sở, động lực, mục đích của nhận thức là?  
@@ -1512,9 +1512,3 @@
 * **B. Lao động.** *(Giải thích: Trùng câu 108).*  
 * C. Sáng tạo nghệ thuật.  
 * D. Làm chính trị.
-
-[image1]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAZCAYAAAC/zUevAAACT0lEQVR4Xu2Uv2sUQRzFdzkCImKCcir3a3fvTisF5cDCJoEEEhIFwZhCsBQtNGIVEkRDQBBtDPkHkioh6QIKKaJNCtMEgp0IgtilzB8QP+8yu87N7SZHKsF78GV23vfNd97MzozndfGfwK9Wq5UgCEbDMByo1+tn4wRcBHfKFjchkuQ94h3xslQqXXYkuUqlMkEsEq/JF518DJ/8EDW+ErvUnVdNuBXamSiKbtJ+or3YMkouSSwjnMrn82eY4Br9z/RvxxoZVAF9yzC5Z4zL/63ShIxOot1D86LRaPRYOR/uLrmfMthmAvIp8RFRX8xRbBzuS61Wu2AmnZRBKz8I3x/3BTPJnhZD17dzBj75uTYTmtgYmLfEMnYD7jsx4h2u4gk7dM7Kj5XL5atxX2ZlmthBG8a8C1LXMbnRYoLDc4WB31wTEsP/oJ1Wnwlr9N8Y/gGFHnrWamUWfl//vlAonE4KOSgWi+fRLrk7EU+WZSLh9Y+1Yoz32lpBZtEfuHVSoF3Vb88lDMRw2uA0E0dBurQ6HcFcp3138AlMdLoT7ciaLIvPQmjOBO1SmPYQGei8kJ9tud4QYXB4olNNsFPPbT4Lnd4OczDf2tfdU4eBa+4K+O7HwC+1ifgYoL+v3TjinWhebWo+dvnmYGKbaxMYSk/vFOJ1+80/Dro9jHvFRL9pH3n2DfCS5+B9ak0N1hYhWCVGZYB2U8+3q+0AuoJ6OXeJLb6nqTdO+4H+Qttz7cBn0joD7iC+5bz7J0GOOpEWhYFh4pKX8Yu66KKLfxp/AIgJnb+5bz3XAAAAAElFTkSuQmCC>
-
-[image2]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAZCAYAAAB6v90+AAADJklEQVR4Xu2Wy2sTQRzHG6hQfOGDGEjTbJJGi4JgLQhVJCJiS9GD+LgIYj3UYosKKqW0IOhFRJHSi3hTBK29FQuCr4MgSsGD3oqgeOlB8OIfoJ9vM1OHyW6ypUf3Cz9m5vt7zHx3Zna3qSlBggRx0dXVtSoIgs58Pn9UrcaWz+VyW/34UJRKpTzJx3zeQoXwj2O3seOFQqHFjxEnn4kZ9yeXHxvE9wi70tHRsc71W5g617BviHph6t2FnykWi4fpX4C/5+ctATHbCO7HpgheoJ3wYwSKHMH/hoXuTKfTaxmPMH5SLpfX2xj1xcmnGMUqR7kmJEV/ACuZmhuZ77L/gAw/hX1ua2vb7/qMYIn8FbXWRUgYQX08hT20c2HBra2tOXzvmPCE5YjbADeLnbMc/WFx8llOOXBv29vbt1BnM+OL1mdyTmsNdqwjpp2A/451u7EWPMA0vldha60BwjIEfwgLNov7im+XQ6fgJrFp7Y4V6ufDdcLNY72KYzxk74lqwJ+VaCf+IPYTe8Cw2fI+8A/7c4WinjD4myHCtGsT8J9oC2bnv/j5yjG5oxrT78bGsO1anO6LE66jqt36Q/ygw9cAf4W4Oz5fg3rCjIAoYYu8IyBK2BJPv0XzaQe9WHu8JazH9fnQrrv3OxJRwszxmY4hrMcsqKGwKNg1xBEWG1HCstnsao7H00bCiDlE/7efvxxhhWXsWGxECRNcAVF8lIAoPgJLd4z2jO90gX8HcVd9vgYNhI3WETbHtyZLvxBUXyShwljIJZePQhDzrUjdCnbe52vQQFhvUP14VxxOfxAPjbXYu2jHTlwFUT/c3How37H7QZ3vGGgm5nrBe9ChcC7uJMOU6+MPYhP888DZevpF7Vbg/IIx2UnsI7UCQ+lojbCAmVhvMAOdAOrOqhZtp+dWzVPYgPqe7x/0JM0CF7A/Mrh52pc6xzZOE2DvsaF89YdUl3zM+dguPm1yb8E/w/okiva1fq1sTFxkMpk15N7QbgfVk9Avo/+YdtCdd8XQZBQ9oEXrN8v3G6QQUjbi9650ATrW1Nmtetg+/9uXIEGCBAn+W/wF1iwMVxoDNQIAAAAASUVORK5CYII=>
-
-[image3]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAYCAYAAAAVibZIAAAAm0lEQVR4XmNgGAWjYGCBgoICh5ycXKyoqCgPuhwlgBFocCUQG6BLUARABgJdWw9ksqDLUQIYgYamAXEYiI0uCQZKSkr8ioqK4qRgaWlpGaCh/fLy8i3q6uq86GaSBYCGGQKDYaaMjIw0uhxZAGiQENDQycrKyrLocmQDoAsTgYYGoouTDaDptA1oqCS6HCWAERox2GN9FIwC6gMATSIWHQOnyYkAAAAASUVORK5CYII=>
